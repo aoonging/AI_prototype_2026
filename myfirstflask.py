@@ -12,5 +12,10 @@ def helloworld():
 def helloKKU():
     return """<h1>AI Prototype</h1> <h2>Department of Statistics, Khon Kaen University</h2>"""
 
+@app.route('/BoonyaratCV')
+def boonyarat_cv():
+    return render_template("BoonyaratCV.html")
+
+
 if __name__ == "__main__":
-    app.run(host='0.0.0.0', debug=False, port=5002)
+    app.run(host="0.0.0.0", debug=False, port=5002)
