@@ -16,20 +16,20 @@ def helloKKU():
 def boonyarat_cv():
     return render_template("BoonyaratCV.html")
 
-# ===== เพิ่มตรงนี้ =====
-@app.route('/receive_post',methods=['POST']) 
+@app.route('/receive_get', methods=['GET'])
+def web_service_API_GET():
+    msg = request.args.get('msg')
+    name = request.args.get('name')
+    print(f'the input message from GET is {msg} from {name}.')
+    return f'{msg} from {name} received !'
+
+@app.route('/receive_post', methods=['POST'])
 def web_service_API_POST():
-
     payload = request.data.decode("utf-8")
-    inmessage = json.loads(payload) # ทำ json
-
+    inmessage = json.loads(payload)
     print(inmessage)
-    
-    
-    json_data = json.dumps({'y': 'received!'}) # ส่งกลับไปว่าได้รับเเล้ววว
+    json_data = json.dumps({'y': 'received!'})
     return json_data
-
-# =====================
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", debug=False, port=5002)
